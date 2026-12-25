@@ -1,0 +1,7 @@
+import { useAppData } from "../../context/AppDataContext";
+import { Check, X, Trash2 } from "lucide-react";
+
+export default function ManageAppointments() {
+  const {appointments,updateAppointment,deleteAppointment}=useAppData();
+  return <div className="page-content"><div className="dashboard-heading"><div><span className="eyebrow">BOOKING MANAGEMENT</span><h1>Manage appointments</h1><p>Review, confirm or cancel patient appointment requests.</p></div></div><div className="content-card"><div className="card-heading"><div><h2>All appointments</h2><p>{appointments.length} booking(s)</p></div></div><div className="table-wrap"><table><thead><tr><th>Patient</th><th>Service / Doctor</th><th>Date & time</th><th>Status</th><th>Actions</th></tr></thead><tbody>{appointments.map(a=><tr key={a.id}><td><b>{a.patient}</b><small>{a.email}</small></td><td>{a.service}<small>{a.doctor}</small></td><td>{a.date}<small>{a.time}</small></td><td><span className={`status status-${a.status.toLowerCase()}`}>{a.status}</span></td><td><div className="table-actions">{a.status==="Pending"&&<><button className="icon-button success-text" title="Confirm" onClick={()=>updateAppointment(a.id,{status:"Confirmed"})}><Check size={17}/></button><button className="icon-button danger-text" title="Cancel" onClick={()=>updateAppointment(a.id,{status:"Cancelled"})}><X size={17}/></button></>}<button className="icon-button danger-text" title="Delete" onClick={()=>deleteAppointment(a.id)}><Trash2 size={17}/></button></div></td></tr>)}</tbody></table></div></div></div>;
+}
