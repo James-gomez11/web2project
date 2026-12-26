@@ -5,8 +5,8 @@
   "description": "Express and MongoDB REST API for the CarePoint clinic appointment system",
   "main": "app.js",
   "scripts": {
-    "start": "node app.js",
-    "dev": "nodemon app.js",
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
     "seed:admin": "node scripts/createAdmin.js",
     "seed:doctors": "node scripts/seedDoctors.js"
   },
