@@ -6,7 +6,7 @@ async function apiRequest(path, options = {}) {
   const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const response = await fetch(`api/${VITE_API_URL}${path}`, { ...options, headers });
+  const response = await fetch(`${VITE_API_URL}${path}`, { ...options, headers });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.message || "The server request failed.");
   return data;
