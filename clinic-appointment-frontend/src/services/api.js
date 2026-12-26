@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.API_URL || "http://localhost:5000/api";
+const API_URL = import.meta.env.API_URL;
 const TOKEN_KEY = "carepoint_token";
 
 async function apiRequest(path, options = {}) {
