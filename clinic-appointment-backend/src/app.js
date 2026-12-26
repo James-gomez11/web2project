@@ -11,7 +11,7 @@ const appointmentRoutes = require("./routes/appointmentRoutes");
 const { notFound, errorHandler } = require("./middleware/errorMiddleware");
 
 const app = express();
-const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
+const allowedOrigins = (process.env.CLIENT_URL)
   .split(",").map((origin) => origin.trim());
 
 app.use(helmet());
