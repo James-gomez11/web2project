@@ -1,6 +1,9 @@
 require("dotenv").config();
+const dns = require("node:dns");
 const mongoose = require("mongoose");
 const User = require("../src/models/User");
+
+dns.setServers(["1.1.1.1", "8.8.8.8"]);
 
 async function run() {
   try {

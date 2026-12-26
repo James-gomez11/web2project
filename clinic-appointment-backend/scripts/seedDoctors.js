@@ -1,6 +1,9 @@
 require("dotenv").config();
+const dns = require("node:dns");
 const mongoose = require("mongoose");
 const Doctor = require("../src/models/Doctor");
+
+dns.setServers(["1.1.1.1", "8.8.8.8"]);
 
 const doctors = [
   { name: "Dr. Amie Jallow", specialty: "General Practitioner", experience: "8 years", availability: "Mon – Fri" },
