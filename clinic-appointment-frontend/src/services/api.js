@@ -1,4 +1,4 @@
-const API_URL = import.meta.env.API_URL;
+const VITE_API_URL = import.meta.env.VITE_API_URL;
 const TOKEN_KEY = "carepoint_token";
 
 async function apiRequest(path, options = {}) {
@@ -6,7 +6,7 @@ async function apiRequest(path, options = {}) {
   const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const response = await fetch(`${API_URL}${path}`, { ...options, headers });
+  const response = await fetch(`${VITE_API_URL}${path}`, { ...options, headers });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.message || "The server request failed.");
   return data;
@@ -20,4 +20,4 @@ function clearToken() {
   localStorage.removeItem(TOKEN_KEY);
 }
 
-export { API_URL, apiRequest, saveToken, clearToken, TOKEN_KEY };
+export { VITE_API_URL, apiRequest, saveToken, clearToken, TOKEN_KEY };

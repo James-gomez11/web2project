@@ -42,7 +42,7 @@ server-side authorization, and secure cookie/token strategy before deployment.
 
 ## Connect the MERN backend
 1. Create your Express API and MongoDB/Mongoose models.
-2. Set `API_URL` in a `.env` file.
+2. Set `VITE_API_URL` in a `.env` file.
 3. Replace the demo functions in `src/services/api.js` with `fetch` or Axios calls.
 4. Implement real JWT authentication and role checks on the backend.
 5. Never rely on frontend route guards as the only security layer.
