@@ -11,7 +11,7 @@ export default function Contact() {
       <div className="contact-item"><Phone/><div><b>Call us</b><span>+868 663 857</span></div></div>
       <div className="contact-item"><Mail/><div><b>Email us</b><span>jamesmgomez518@gmail.com</span></div></div>
       <div className="contact-item"><Clock/><div><b>Opening hours</b><span>Monday – Saturday, 8:00am – 6:00pm</span></div></div></div>
-      <form className="form-card" onSubmit={submit}><h2>Send a message</h2>{sent&&<div className="alert success">Your demo message has been submitted.</div>}<label>Your name<input required placeholder="Full name"/></label><label>Email address<input type="email" required placeholder="you@example.com"/></label><label>Subject<input required placeholder="How can we help?"/></label><label>Message<textarea required rows="5" placeholder="Write your message..."/></label><button className="button button-primary" type="submit">Send message <Send size={16}/></button></form></div>
+      <form className="form-card" onSubmit={submit}><h2>Send a message</h2>{sent&&<div className="alert success">Your  message has been submitted.</div>}<label>Your name<input required placeholder="Full name"/></label><label>Email address<input type="email" required placeholder="you@example.com"/></label><label>Subject<input required placeholder="How can we help?"/></label><label>Message<textarea required rows="5" placeholder="Write your message..."/></label><button className="button button-primary" type="submit">Send message <Send size={16}/></button></form></div>
   </section>
   </>;
 }
